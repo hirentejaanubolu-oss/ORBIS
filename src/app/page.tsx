@@ -37,7 +37,7 @@ export default async function HomePage() {
         >
           <div className="wrap">
             <div className="hero-text grid hero-split">
-              <div className="hero-copy span-5">
+              <div className="hero-copy span-6">
                 <p className="hero-notice">
                   <strong>{countries.length || 250}</strong> territorial
                   profiles · Open-data terminal
@@ -45,7 +45,7 @@ export default async function HomePage() {
                 <h1 id="hero-h" data-moment="liquid-type">
                   Global geopolitical intelligence
                 </h1>
-                <p className="t-lead">
+                <p className="hero__lead">
                   Search sovereign dossiers, inspect World Bank macroeconomic
                   series, and monitor live public RSS headlines in one dark
                   workspace.
@@ -89,7 +89,7 @@ export default async function HomePage() {
                 </dl>
               </div>
 
-              <div className="hero-visual span-6 start-7">
+              <div className="hero-visual frame frame--photo span-6 start-7">
                 <div
                   className="orbis-telemetry"
                   data-visual=""

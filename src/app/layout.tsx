@@ -79,9 +79,9 @@ export default function RootLayout({
       <body>
         <Navbar />
         {children}
-        <Script src="/assets/system.js" strategy="afterInteractive" />
-        <Script src="/assets/motion/motion.js" strategy="afterInteractive" />
-        <Script src="/assets/layout/layout.js" strategy="afterInteractive" />
+        <Script type="module" src="/assets/system.js" strategy="afterInteractive" />
+        <Script type="module" src="/assets/motion/motion.js" strategy="afterInteractive" />
+        <Script type="module" src="/assets/layout/layout.js" strategy="afterInteractive" />
       </body>
     </html>
   );
