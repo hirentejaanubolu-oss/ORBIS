@@ -1,0 +1,27 @@
+// Standard ISO 3166-1 numeric (ccn3) to alpha-3 (cca3) identifiers for World Atlas TopoJSON fallback resolution.
+// Note: These are official ISO 3166-1 codes, not geopolitical statistics.
+export const ISO_NUMERIC_TO_CCA3: Record<string, string> = {
+  "004": "AFG", "008": "ALB", "012": "DZA", "024": "AGO", "032": "ARG",
+  "036": "AUS", "040": "AUT", "031": "AZE", "050": "BGD", "056": "BEL",
+  "068": "BOL", "076": "BRA", "100": "BGR", "104": "MMR", "112": "BLR",
+  "116": "KHM", "120": "CMR", "124": "CAN", "144": "LKA", "152": "CHL",
+  "156": "CHN", "158": "TWN", "170": "COL", "180": "COD", "188": "CRI",
+  "191": "HRV", "192": "CUB", "196": "CYP", "203": "CZE", "208": "DNK",
+  "214": "DOM", "218": "ECU", "818": "EGY", "231": "ETH", "242": "FJI",
+  "246": "FIN", "250": "FRA", "268": "GEO", "276": "DEU", "288": "GHA",
+  "300": "GRC", "320": "GTM", "332": "HTI", "348": "HUN", "352": "ISL",
+  "356": "IND", "360": "IDN", "364": "IRN", "368": "IRQ", "372": "IRL",
+  "376": "ISR", "380": "ITA", "388": "JAM", "392": "JPN", "398": "KAZ",
+  "400": "JOR", "404": "KEN", "408": "PRK", "410": "KOR", "414": "KWT",
+  "418": "LAO", "422": "LBN", "428": "LVA", "434": "LBY", "440": "LTU",
+  "458": "MYS", "484": "MEX", "496": "MNG", "504": "MAR", "508": "MOZ",
+  "524": "NPL", "528": "NLD", "554": "NZL", "566": "NGA", "578": "NOR",
+  "586": "PAK", "591": "PAN", "604": "PER", "608": "PHL", "616": "POL",
+  "620": "PRT", "634": "QAT", "642": "ROU", "643": "RUS", "682": "SAU",
+  "686": "SEN", "688": "SRB", "702": "SGP", "703": "SVK", "704": "VNM",
+  "710": "ZAF", "724": "ESP", "728": "SSD", "729": "SDN", "752": "SWE",
+  "756": "CHE", "760": "SYR", "764": "THA", "784": "ARE", "788": "TUN",
+  "792": "TUR", "800": "UGA", "804": "UKR", "826": "GBR", "834": "TZA",
+  "840": "USA", "858": "URY", "860": "UZB", "862": "VEN", "887": "YEM",
+  "894": "ZMB", "716": "ZWE",
+};

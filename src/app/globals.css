@@ -1,0 +1,159 @@
+@import "tailwindcss/theme" layer(theme);
+@import "tailwindcss/utilities" layer(utilities);
+
+/* Orbis Design System Tokens (dealt via design-taste-frontend: blue-black-cornflower + geist + sharp) */
+:root {
+  --p-bg: #0a0d14;
+  --p-surface: #131824;
+  --p-ink: #e9edf3;
+  --p-muted: #8891a1;
+  --p-accent: #5ab9fc;
+  --p-accent-ink: #0a0d14;
+  --p-action: #5ab9fc;
+  --p-action-ink: #0a0d14;
+  --p-inv-bg: #e9edf3;
+  --p-inv-surface: #d7dbe1;
+  --p-inv-ink: #0a0d14;
+  --p-inv-muted: #54575f;
+  --p-inv-accent: #0a0d14;
+  --p-inv-accent-ink: #e9edf3;
+  --p-inv-action: #0a0d14;
+  --p-inv-action-ink: #e9edf3;
+  --font-display: var(--font-geist-sans), "Geist", system-ui, sans-serif;
+  --font-text: var(--font-geist-sans), "Geist", system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), "Geist Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --display-weight: 500;
+  --display-tracking: -0.035em;
+  --display-tracking-xl: -0.045em;
+}
+
+/* Orbis bespoke visual surfaces inside panels and interactive tools */
+.orbis-telemetry {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+  background: var(--p-surface);
+  color: var(--p-ink);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  padding: 24px;
+}
+
+.orbis-search-wrap {
+  position: relative;
+  width: 100%;
+  max-width: 520px;
+}
+
+.orbis-search-input {
+  width: 100%;
+  height: 44px;
+  padding: 0 44px 0 40px;
+  border-radius: var(--r-btn);
+  border: 1px solid var(--line-strong);
+  background: var(--p-surface);
+  color: var(--p-ink);
+  font-family: var(--font-text);
+  font-size: 15px;
+  outline: none;
+  transition: border-color var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
+}
+
+.orbis-search-input::placeholder {
+  color: var(--p-muted);
+}
+
+.orbis-search-input:focus {
+  border-color: var(--p-accent);
+  box-shadow: 0 0 0 2px color-mix(in oklab, var(--p-accent) 24%, transparent);
+}
+
+.orbis-search-dropdown {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  z-index: 40;
+  background: var(--p-surface);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-md);
+  max-height: 300px;
+  overflow-y: auto;
+  box-shadow: 0 18px 40px -12px rgb(0 0 0 / 0.65);
+}
+
+.orbis-map-frame {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 360px;
+  background: #080b11;
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.orbis-map-country {
+  fill: #172031;
+  stroke: #28354d;
+  stroke-width: 0.65px;
+  transition: fill 140ms var(--ease), stroke 140ms var(--ease);
+  cursor: pointer;
+}
+
+.orbis-map-country:hover,
+.orbis-map-country:focus-visible {
+  fill: #5ab9fc;
+  stroke: #e9edf3;
+  stroke-width: 0.9px;
+  outline: none;
+}
+
+.orbis-map-country--dim {
+  fill: #101520;
+  stroke: #1c2435;
+}
+
+.orbis-map-country--selected {
+  fill: #5ab9fc;
+  stroke: #ffffff;
+  stroke-width: 1px;
+}
+
+/* Inner route pages flow naturally rather than locking to 100svh */
+.orbis-page {
+  padding-top: calc(var(--nav) + 40px);
+  padding-bottom: 64px;
+  min-height: calc(100svh - 200px);
+}
+
+.orbis-page-footer {
+  border-top: 1px solid var(--line);
+  padding-block: 40px 28px;
+  background: var(--p-bg);
+}
+
+/* Ensure .hero-split visual fits neatly on desktop and mobile */
+@media (min-width: 1024px) {
+  .orbis-hero-split {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--gutter);
+    align-items: stretch;
+    height: 100%;
+  }
+}
+
+@media (max-width: 1023px) {
+  .orbis-telemetry {
+    min-height: 260px;
+  }
+  .orbis-map-frame {
+    min-height: 320px;
+  }
+}
