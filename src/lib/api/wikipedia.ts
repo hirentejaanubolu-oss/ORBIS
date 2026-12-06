@@ -1,4 +1,3 @@
-import "server-only";
 import type { WikipediaSummary } from "@/types/orbis";
 
 interface WikipediaRestResponse {

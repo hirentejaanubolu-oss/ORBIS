@@ -5,7 +5,6 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { geoNaturalEarth1, geoPath, geoGraticule10 } from "d3-geo";
 import { feature } from "topojson-client";
-import type { Topology, GeometryCollection } from "topojson-specification";
 import worldAtlas from "world-atlas/countries-110m.json";
 import { Plus, Minus, RotateCcw, ArrowUpRight } from "lucide-react";
 import { ISO_NUMERIC_TO_CCA3 } from "@/lib/isoNumericMap";
@@ -60,10 +59,13 @@ export function WorldMap({ countries }: WorldMapProps) {
       byName.set(c.officialName.toLowerCase(), c);
     }
 
-    const topology = worldAtlas as unknown as Topology<{
-      countries: GeometryCollection<{ name?: string }>;
-    }>;
-    const geoJson = feature(topology, topology.objects.countries);
+    const topology = worldAtlas as unknown as Parameters<typeof feature>[0] & {
+      objects: { countries: Parameters<typeof feature>[1] };
+    };
+    const geoJson = feature(topology, topology.objects.countries) as unknown as GeoJSON.FeatureCollection<
+      GeoJSON.Geometry,
+      { name?: string }
+    >;
 
     const projection = geoNaturalEarth1().fitSize([960, 440], geoJson);
     const pathGen = geoPath(projection);

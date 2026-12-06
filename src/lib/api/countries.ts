@@ -1,4 +1,3 @@
-import "server-only";
 import type { CountrySummary } from "@/types/orbis";
 
 interface RestCountryRaw {

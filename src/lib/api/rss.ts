@@ -1,4 +1,3 @@
-import "server-only";
 import { createHash } from "node:crypto";
 import { XMLParser } from "fast-xml-parser";
 import { getSupabaseServerClient } from "@/lib/supabase/server";
